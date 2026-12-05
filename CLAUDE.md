@@ -15,7 +15,7 @@ python -m fb_ads_scraper "https://www.facebook.com/ads/library/?...&q=fitness...
 python -m fb_ads_scraper "https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=ALL&view_all_page_id=<PAGE_ID>"
 ```
 
-Saída: `output/fb_ads_<busca>_<timestamp>.json` e `.csv`. Opções: `--format json|csv|both`, `--status active|inactive|all`, `--headful` (depuração), `--timeout SEG`.
+Saída: `output/fb_ads_<busca>_<timestamp>.json` e `.csv`. Opções: `--format json|csv|both`, `--report` (gera `_relatorio.html`), `--status active|inactive|all`, `--headful` (depuração), `--timeout SEG`.
 
 ## Fluxo de análise de concorrência
 
@@ -31,11 +31,12 @@ Interface gráfica do scraper: `SondaImperial.pyw` (launcher pywebview, janela 1
 - `fb_ads_scraper/scraper.py` — Playwright: auto-scroll + interceptação de `/api/graphql/`; anúncios identificados por dicts com `ad_archive_id` + `snapshot` (varredura recursiva, resistente a mudanças de estrutura)
 - `fb_ads_scraper/parser.py` — normalização para schema plano
 - `fb_ads_scraper/scoring.py` — Índice de Força (0-100): 60% tempo no ar (satura 180d) + 25% variações (`collation_count`, satura 10) + 15% plataformas (satura 4); inativos ×0,7. Campos `force_score`/`force_tier`/`days_running` no JSON/CSV. Tiers: lendario ≥70, forte ≥45, regular ≥20, em teste <20. Em análises, priorizar anúncios lendários/fortes como fonte de insights
+- `fb_ads_scraper/report.py` — relatório HTML para cliente (`build_report`); usado pelo botão Relatório (`/api/report`) e por `--report`. Coleta agendada documentada no README (Register-ScheduledTask)
 - `fb_ads_scraper/exporter.py` — JSON (utf-8) e CSV (utf-8-sig p/ Excel)
 
 ## Testes
 
-`python -m unittest` (stdlib, sem dependências): parser, Índice de Força, grupos de variação e comparação entre coletas.
+`python -m unittest` (stdlib, sem dependências): parser, Índice de Força, grupos de variação, comparação entre coletas e relatório.
 
 ## Avisos
 

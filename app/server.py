@@ -12,6 +12,7 @@ from urllib.parse import quote
 from flask import Flask, jsonify, render_template, request, send_from_directory
 
 from fb_ads_scraper.exporter import export
+from fb_ads_scraper.report import build_report, dest_bucket as _dest_bucket
 from fb_ads_scraper.scoring import force_score
 from fb_ads_scraper.scraper import AdLibraryScraper
 
@@ -263,18 +264,6 @@ def _aggregate(ads, var_map=None):
     }
 
 
-def _dest_bucket(link):
-    if not link:
-        return "sem link"
-    link = link.lower()
-    if "wa.me" in link or "whatsapp" in link:
-        return "WhatsApp"
-    if "instagram.com" in link:
-        return "Instagram"
-    if "facebook.com" in link or "fb.me" in link:
-        return "Facebook"
-    return "site próprio"
-
 
 @app.get("/api/results")
 def api_results():
@@ -307,6 +296,22 @@ def api_results():
         "ads": [_slim(a, var_map, new_ids) for a in ordered[:80]],
         "files": files,
     })
+
+
+@app.post("/api/report")
+def api_report():
+    safe = os.path.basename((request.get_json(force=True) or {}).get("file") or "")
+    path = OUTPUT_DIR / safe
+    if not safe.endswith(".json") or not path.exists():
+        return jsonify({"error": "Arquivo não encontrado."}), 404
+    with open(path, encoding="utf-8") as f:
+        ads = json.load(f)
+    diff, _ = _diff(ads, _previous_file(safe))
+    term = "_".join(path.stem.split("_")[2:-1]).replace("-", " ") or path.stem
+    out = path.with_name(path.stem + "_relatorio.html")
+    out.write_text(build_report(ads, term, diff), encoding="utf-8")
+    os.startfile(out)  # noqa: S606
+    return jsonify({"ok": True, "file": out.name})
 
 
 @app.get("/api/history")

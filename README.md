@@ -145,6 +145,21 @@ Quando o mesmo anunciante (mesma página) publica o mesmo texto de anúncio em v
 
 Ao abrir uma coleta, o app procura em `output/` a coleta anterior do mesmo termo e mostra quantos anúncios são novos e quantos saíram. Os novos ganham o selo 🆕 no card. Se a coleta atual for menor que a anterior (limite de quantidade mais baixo), o número de "saíram" não aparece, porque não dá para saber se o anúncio saiu do ar ou só ficou fora da amostra.
 
+## 📄 Relatório para cliente
+
+Com uma coleta aberta, o botão **Relatório** gera `output/<coleta>_relatorio.html` e abre no navegador: totais, os 12 anúncios mais fortes com link para a Biblioteca, quem mais anuncia, CTAs, formatos, destinos e o que mudou desde a coleta anterior. Para virar PDF, use Ctrl+P → Salvar como PDF. Pela linha de comando, adicione `--report`.
+
+## ⏰ Coleta agendada
+
+A comparação entre coletas fica mais útil com coletas regulares. No Windows, o Agendador de Tarefas resolve. Exemplo para toda segunda às 8h (rode na pasta do projeto, ajustando o termo):
+
+```powershell
+$acao = New-ScheduledTaskAction -Execute python -Argument '-m fb_ads_scraper --keyword nanoblading --max-results 100 --report' -WorkingDirectory $PWD
+Register-ScheduledTask "Sonda nanoblading" -Action $acao -Trigger (New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday -At 8am)
+```
+
+Mantenha o mesmo `--max-results` entre coletas para que a contagem de anúncios que saíram do ar continue válida. Para remover: `Unregister-ScheduledTask "Sonda nanoblading"`.
+
 ## Uso pela linha de comando
 
 ### Modo simples (palavra-chave)

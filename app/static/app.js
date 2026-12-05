@@ -160,6 +160,10 @@ async function loadResults(file) {
   $("btnCsv").onclick = () => files.csv && openFile(files.csv);
   $("btnJson").style.display = files.json ? "" : "none";
   $("btnCsv").style.display = files.csv ? "" : "none";
+  $("btnReport").style.display = files.json ? "" : "none";
+  $("btnReport").onclick = () => files.json && api("/api/report", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ file: files.json }),
+  }).catch((e) => toast(e.message));
 
   allAds = data.ads;
   totalCount = s.total;

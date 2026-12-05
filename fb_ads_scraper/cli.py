@@ -34,6 +34,8 @@ def main(argv=None):
     parser.add_argument("--format", choices=["json", "csv", "both"], default="both",
                         help="Formato de saída (padrão: both)")
     parser.add_argument("--output", default="output", help="Pasta de saída (padrão: output/)")
+    parser.add_argument("--report", action="store_true",
+                        help="Gera também um relatório HTML da coleta")
     parser.add_argument("--headful", action="store_true",
                         help="Abre o navegador visível (útil para depuração)")
     parser.add_argument("--timeout", type=int, default=600,
@@ -88,6 +90,11 @@ def main(argv=None):
         return 1
 
     paths = export(ads, args.url, output_dir=args.output, fmt=args.format)
+    if args.report:
+        from .report import build_report
+        report_path = paths[0].with_name(paths[0].stem + "_relatorio.html")
+        report_path.write_text(build_report(ads, args.keyword or "busca"), encoding="utf-8")
+        paths.append(report_path)
     console.print(f"[green]{len(ads)} anúncios exportados:[/green]")
     for path in paths:
         console.print(f"  {path}")

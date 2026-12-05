@@ -71,5 +71,15 @@ class ServerTest(unittest.TestCase):
             self.assertIsNone(srv._previous_file("fb_ads_botox_20260101-100000.json"))
 
 
+class ReportTest(unittest.TestCase):
+    def test_report_escapes_and_counts(self):
+        from fb_ads_scraper.report import build_report
+        ads = [parse_ad(RAW), parse_ad(dict(RAW, ad_archive_id="124", page_name="<script>"))]
+        html = build_report(ads, "botox", {"new": 2, "gone": None})
+        self.assertIn("<b>2</b>anúncios", html)
+        self.assertIn("&lt;script&gt;", html)
+        self.assertNotIn("saíram", html)
+
+
 if __name__ == "__main__":
     unittest.main()
