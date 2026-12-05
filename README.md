@@ -141,6 +141,10 @@ Os campos `force_score`, `force_tier` e `days_running` saem em todo anúncio do 
 
 Quando o mesmo anunciante (mesma página) publica o mesmo texto de anúncio em várias entradas separadas da Biblioteca — comum em testes A/B de imagem/vídeo com a mesma copy — a Sonda Imperial agrupa essas variações automaticamente e rotula os grupos (A, B, C...) por tamanho. Um selo colorido aparece em cada card do grupo; clicar nele filtra a galeria para mostrar só aquele conjunto. Criativos com Índice de Força alto **e** selo de variação são o sinal mais forte da amostra: validados pelo tempo *e* escalados deliberadamente.
 
+## 🆕 O que mudou desde a última coleta
+
+Ao abrir uma coleta, o app procura em `output/` a coleta anterior do mesmo termo e mostra quantos anúncios são novos e quantos saíram. Os novos ganham o selo 🆕 no card. Se a coleta atual for menor que a anterior (limite de quantidade mais baixo), o número de "saíram" não aparece, porque não dá para saber se o anúncio saiu do ar ou só ficou fora da amostra.
+
 ## Uso pela linha de comando
 
 ### Modo simples (palavra-chave)
@@ -222,6 +226,12 @@ sonda-imperial/
 ```
 
 Anúncios são identificados na resposta bruta do Facebook por conter as chaves `ad_archive_id` e `snapshot`, em qualquer profundidade da árvore JSON — uma varredura recursiva (`extract_ads_from_payload` em `parser.py`) em vez de um caminho fixo, o que torna a extração resistente a mudanças de estrutura da API interna do Facebook.
+
+## Testes
+
+```bash
+python -m unittest
+```
 
 ## Limitações conhecidas
 

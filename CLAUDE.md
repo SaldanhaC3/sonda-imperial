@@ -23,7 +23,7 @@ Quando o usuário pedir análise de concorrência de um nicho/marca (ou invocar 
 
 ## Aplicação desktop (Sonda Imperial)
 
-Interface gráfica do scraper: `SondaImperial.pyw` (launcher pywebview, janela 1240x645 p/ notebook 1280x672) + `app/server.py` (Flask, porta 8674, thread única de scraping com progresso/cancelamento) + `app/templates|static` (tema Star Wars, amarelo #FFE81F). O servidor agrupa variações do mesmo criativo na amostra (`_variation_groups`: mesma página + texto normalizado; rótulos A, B, C... por tamanho) — selo 🧬 clicável no card filtra o grupo. Atalho na área de trabalho ("Sonda Imperial.lnk" → pythonw) com ícone `assets/sonda.ico`. Preview de dev: `.claude/launch.json` (config "sonda-imperial").
+Interface gráfica do scraper: `SondaImperial.pyw` (launcher pywebview, janela 1240x645 p/ notebook 1280x672) + `app/server.py` (Flask, porta 8674, thread única de scraping com progresso/cancelamento) + `app/templates|static` (tema Star Wars, amarelo #FFE81F). O servidor agrupa variações do mesmo criativo na amostra (`_variation_groups`: mesma página + texto normalizado; rótulos A, B, C... por tamanho) — selo 🧬 clicável no card filtra o grupo. Também compara com a coleta anterior da mesma busca em `output/` (`_previous_file`/`_diff`): chip de novos/saíram e selo 🆕 nos cards; "saíram" só aparece se a coleta atual não for menor que a anterior. Atalho na área de trabalho ("Sonda Imperial.lnk" → pythonw) com ícone `assets/sonda.ico`. Preview de dev: `.claude/launch.json` (config "sonda-imperial").
 
 ## Arquitetura
 
@@ -32,6 +32,10 @@ Interface gráfica do scraper: `SondaImperial.pyw` (launcher pywebview, janela 1
 - `fb_ads_scraper/parser.py` — normalização para schema plano
 - `fb_ads_scraper/scoring.py` — Índice de Força (0-100): 60% tempo no ar (satura 180d) + 25% variações (`collation_count`, satura 10) + 15% plataformas (satura 4); inativos ×0,7. Campos `force_score`/`force_tier`/`days_running` no JSON/CSV. Tiers: lendario ≥70, forte ≥45, regular ≥20, em teste <20. Em análises, priorizar anúncios lendários/fortes como fonte de insights
 - `fb_ads_scraper/exporter.py` — JSON (utf-8) e CSV (utf-8-sig p/ Excel)
+
+## Testes
+
+`python -m unittest` (stdlib, sem dependências): parser, Índice de Força, grupos de variação e comparação entre coletas.
 
 ## Avisos
 

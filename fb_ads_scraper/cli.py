@@ -82,7 +82,8 @@ def main(argv=None):
     if not ads:
         console.print(
             "[yellow]Nenhum anúncio encontrado.[/yellow] Verifique se a busca retorna "
-            "resultados no navegador ou tente novamente com --headful."
+            "resultados no navegador ou tente novamente com --headful. Se no navegador "
+            "aparecem anuncios, o Facebook pode ter mudado o formato (ajuste em scraper._on_response)."
         )
         return 1
 

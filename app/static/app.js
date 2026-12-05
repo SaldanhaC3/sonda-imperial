@@ -139,6 +139,7 @@ async function loadResults(file) {
     ${s.avg_force != null ? `<span class="chip" title="Média do Índice de Força da amostra">⚡ força média <b>${s.avg_force}</b></span>` : ""}
     ${s.legendary_count ? `<span class="chip" title="Anúncios com Índice de Força 70+ (rodando há muito tempo e escalados)">🏆 <b>${s.legendary_count}</b> lendários</span>` : ""}
     ${s.variation_groups ? `<span class="chip" title="${s.ads_in_groups} anúncios desta amostra são variações de ${s.variation_groups} criativos — anunciante replicando = criativo que converte">🧬 <b>${s.variation_groups}</b> criativos c/ variações</span>` : ""}
+    ${s.diff ? `<span class="chip" title="Comparado com a coleta anterior da mesma busca (${esc(s.diff.prev)})">🆕 <b>${s.diff.new}</b> novos${s.diff.gone != null ? ` · <b>${s.diff.gone}</b> saíram` : ""}</span>` : ""}
     ${Object.entries(s.formats).map(([k, v]) => `<span class="chip"><b>${v}</b> ${esc(k)}</span>`).join("")}`;
 
   $("topForce").innerHTML = (s.top_force || []).map((a) =>
@@ -205,6 +206,7 @@ function adCard(ad) {
       ${ad.is_active === false ? '<span class="badge">inativo</span>' : ""}
       ${ad.score != null ? `<span class="badge score ${tierClass}" title="${scoreTitle}">⚡ ${ad.score}</span>` : ""}
       ${vgBadge}
+      ${ad.is_new ? '<span class="badge new" title="Não estava na coleta anterior desta busca">🆕 novo</span>' : ""}
     </div>
     <div class="ad-body">
       <span class="ad-page">${esc(ad.page_name)}</span>

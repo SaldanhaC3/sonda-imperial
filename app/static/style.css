@@ -281,3 +281,4 @@ button { cursor: pointer; font: inherit; }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 5px; }
 ::-webkit-scrollbar-thumb:hover { background: #39415f; }
 ::-webkit-scrollbar-track { background: transparent; }
+.badge.new { background: #2e7d32; }

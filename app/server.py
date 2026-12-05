@@ -58,7 +58,8 @@ def _run_job(url, max_results, label):
         JOB["ads"] = ads
         JOB["count"] = len(ads)
         if not ads:
-            JOB["error"] = "Nenhum anúncio encontrado para essa busca."
+            JOB["error"] = ("Nenhum anúncio encontrado. Se a mesma busca mostra anúncios no navegador, "
+                            "o Facebook pode ter mudado o formato das respostas (ajuste em scraper._on_response).")
     except Exception as exc:  # noqa: BLE001 — erro vai para a interface
         JOB["error"] = str(exc)
     finally:
@@ -166,6 +167,29 @@ def _variation_groups(ads):
     return var_map
 
 
+def _previous_file(name):
+    """Coleta anterior da mesma busca (mesmo slug), ou None."""
+    m = re.match(r"(fb_ads_.+)_\d{8}-\d{6}\.json$", name or "")
+    if not m:
+        return None
+    older = sorted(p for p in OUTPUT_DIR.glob(f"{m.group(1)}_*.json")
+                   if re.fullmatch(re.escape(m.group(1)) + r"_\d{8}-\d{6}\.json", p.name) and p.name < name)
+    return older[-1] if older else None
+
+
+def _diff(ads, prev_path):
+    """Compara com a coleta anterior: ids novos e quantos sumiram."""
+    if not prev_path:
+        return None, set()
+    with open(prev_path, encoding="utf-8") as f:
+        prev_ids = {str(a.get("ad_archive_id")) for a in json.load(f)}
+    ids = {str(a.get("ad_archive_id")) for a in ads}
+    new = ids - prev_ids
+    # Coleta menor que a anterior (limite mais baixo) não prova que algo saiu do ar.
+    gone = len(prev_ids - ids) if len(ids) >= len(prev_ids) else None
+    return {"prev": prev_path.name, "new": len(new), "gone": gone}, new
+
+
 def _ensure_score(ad):
     """Arquivos antigos (sem Índice de Força) ganham a pontuação na leitura."""
     if ad.get("force_score") is None:
@@ -173,7 +197,7 @@ def _ensure_score(ad):
     return ad
 
 
-def _slim(ad, var_map=None):
+def _slim(ad, var_map=None, new_ids=()):
     var_info = (var_map or {}).get(str(ad.get("ad_archive_id")))
     thumb = None
     if ad.get("images"):
@@ -201,6 +225,7 @@ def _slim(ad, var_map=None):
         "variations": ad.get("collation_count"),
         "var_group": var_info[0] if var_info else None,
         "var_size": var_info[1] if var_info else None,
+        "is_new": str(ad.get("ad_archive_id")) in new_ids,
     }
 
 
@@ -273,10 +298,13 @@ def api_results():
     for ad in ads:
         _ensure_score(ad)
     var_map = _variation_groups(ads)
+    diff, new_ids = _diff(ads, _previous_file(files.get("json")))
+    summary = _aggregate(ads, var_map)
+    summary["diff"] = diff
     ordered = sorted(ads, key=lambda a: a.get("force_score") or 0, reverse=True)
     return jsonify({
-        "summary": _aggregate(ads, var_map),
-        "ads": [_slim(a, var_map) for a in ordered[:80]],
+        "summary": summary,
+        "ads": [_slim(a, var_map, new_ids) for a in ordered[:80]],
         "files": files,
     })
 
