@@ -71,13 +71,24 @@ Siga estes passos:
    execute `pythonw SondaImperial.pyw` a partir da pasta do projeto, usando o
    ícone `assets/sonda.ico`. Em macOS/Linux, explique como rodar
    `python SondaImperial.pyw` (ou crie um lançador equivalente do SO).
-4. Abra a aplicação (ou rode `python app.py` / `python -m fb_ads_scraper --help`)
+4. Abra a aplicação (ou rode `python SondaImperial.pyw` / `python -m fb_ads_scraper --help`)
    para confirmar que instalou corretamente, e me mostre o resultado.
 
 Não é necessária nenhuma chave de API ou login — a ferramenta usa a Biblioteca
 de Anúncios pública do Facebook. Se `playwright install chromium` falhar,
 verifique se há Python 3.9+ instalado e tente novamente.
 ```
+
+## A ferramenta é sua
+
+A Sonda roda inteira no seu computador e não depende do autor para funcionar.
+
+- **Coleta.** Não pede login, chave de API nem cadastro. O navegador automatizado abre sem sessão e acessa só a Biblioteca pública do Facebook.
+- **Arquivos.** As coletas ficam na pasta `output/` da sua cópia, que o Git ignora. A Sonda não envia nada ao autor e não tem telemetria.
+- **MCP da Meta (opcional).** Você entra com a sua própria conta do Facebook, na tela da Meta. O login fica entre o seu programa de IA e a Meta. A Sonda não recebe a senha nem o token.
+- **IA (opcional).** Se você usar a skill, a sua IA lê o resumo da coleta, e o conteúdo segue as regras do serviço que você escolheu.
+
+Os prints deste README usam anunciantes fictícios.
 
 ## Skill para IAs que usam o MCP de anúncios da Meta
 

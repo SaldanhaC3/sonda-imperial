@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
+from unittest import mock
 
 from fb_ads_scraper.parser import extract_ads_from_payload, parse_ad
 from fb_ads_scraper.scoring import force_score
@@ -69,6 +70,16 @@ class ServerTest(unittest.TestCase):
             self.assertEqual((diff["new"], diff["gone"], new), (1, 1, {"3"}))
             self.assertIsNone(srv._diff([{"ad_archive_id": "2"}], prev)[0]["gone"])
             self.assertIsNone(srv._previous_file("fb_ads_botox_20260101-100000.json"))
+
+
+class OpenPathTest(unittest.TestCase):
+    def test_opens_outside_windows(self):
+        import app.server as srv
+        for platform, cmd in (("darwin", "open"), ("linux", "xdg-open")):
+            with mock.patch.object(srv.sys, "platform", platform), \
+                    mock.patch.object(srv.subprocess, "Popen") as popen:
+                srv._open_path("x.html")
+            popen.assert_called_once_with([cmd, "x.html"])
 
 
 class ReportTest(unittest.TestCase):

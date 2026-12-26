@@ -22,7 +22,7 @@ Liste as ferramentas do MCP da Meta que você realmente tem. Os nomes e a quanti
 claude mcp add --transport http meta-ads https://mcp.facebook.com/ads
 ```
 
-O login é do usuário, pelo `/mcp`.
+O usuário entra com a própria conta da Meta pelo `/mcp`, na tela da Meta. Nunca peça senha, token ou chave no chat. A coleta da Sonda não usa login nenhum.
 
 ## 2. Ler a conta primeiro
 

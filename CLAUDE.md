@@ -44,6 +44,7 @@ Interface gráfica do scraper: `SondaImperial.pyw` (launcher pywebview, janela 1
 
 ## Avisos
 
+- O repositório é público e cada usuário roda a própria cópia: nada de credenciais, caminhos locais, telemetria ou serviços do autor no código. Prints em `docs/` só com anunciantes fictícios.
 - Impressões/gastos/alcance só existem para anúncios de política/temas sociais (limitação do Facebook, não bug).
 - Console do Windows é cp1252: não usar emojis/símbolos Unicode em `console.print` do código.
 - Se a coleta parar de funcionar, o ponto de ajuste é o filtro de respostas em `scraper.py` (`_on_response`).

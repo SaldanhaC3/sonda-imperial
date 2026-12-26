@@ -3,6 +3,8 @@
 import json
 import os
 import re
+import subprocess
+import sys
 import threading
 import unicodedata
 from collections import Counter
@@ -298,6 +300,14 @@ def api_results():
     })
 
 
+def _open_path(path):
+    """Abre arquivo ou pasta no programa padrão do sistema."""
+    if sys.platform == "win32":
+        os.startfile(path)  # noqa: S606
+    else:
+        subprocess.Popen(["open" if sys.platform == "darwin" else "xdg-open", str(path)])  # noqa: S603
+
+
 @app.post("/api/report")
 def api_report():
     safe = os.path.basename((request.get_json(force=True) or {}).get("file") or "")
@@ -310,7 +320,7 @@ def api_report():
     term = "_".join(path.stem.split("_")[2:-1]).replace("-", " ") or path.stem
     out = path.with_name(path.stem + "_relatorio.html")
     out.write_text(build_report(ads, term, diff), encoding="utf-8")
-    os.startfile(out)  # noqa: S606
+    _open_path(out)
     return jsonify({"ok": True, "file": out.name})
 
 
@@ -335,13 +345,13 @@ def api_open():
     target = data.get("target")
     if target == "folder":
         OUTPUT_DIR.mkdir(exist_ok=True)
-        os.startfile(OUTPUT_DIR)  # noqa: S606 — app local
+        _open_path(OUTPUT_DIR)
         return jsonify({"ok": True})
     safe = os.path.basename(target or "")
     path = OUTPUT_DIR / safe
     if not safe or not path.exists():
         return jsonify({"error": "Arquivo não encontrado."}), 404
-    os.startfile(path)  # noqa: S606
+    _open_path(path)
     return jsonify({"ok": True})
 
 
