@@ -9,7 +9,7 @@ O MCP da Meta mostra os números da conta do usuário. Esta skill mostra o que o
 
 ## 1. Preparar
 
-Rode os comandos na pasta deste arquivo. Se faltar dependência, avise o usuário e rode (o Chromium baixa cerca de 200 MB):
+Rode os comandos na pasta deste arquivo. Se faltar dependência, avise o usuário e rode (o Chromium ocupa cerca de 1 GB em disco):
 
 ```bash
 pip install -r requirements.txt

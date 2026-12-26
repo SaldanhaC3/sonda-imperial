@@ -53,7 +53,7 @@ pip install -r requirements.txt
 playwright install chromium
 ```
 
-Isso instala as dependências (`playwright`, `rich`, `flask`, `pywebview`) e baixa o Chromium que o Playwright usa internamente (~200 MB, download único).
+Isso instala as dependências (`playwright`, `rich`, `flask`, `pywebview`) e baixa o Chromium que o Playwright usa internamente (cerca de 1 GB em disco, download único).
 
 ### 🤖 Peça para a sua IA instalar isso
 
