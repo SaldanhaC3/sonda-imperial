@@ -80,6 +80,15 @@ class ReportTest(unittest.TestCase):
         self.assertIn("&lt;script&gt;", html)
         self.assertNotIn("saíram", html)
 
+    def test_brief_merges_copies_and_keeps_textless_apart(self):
+        from fb_ads_scraper.report import build_brief
+        blank = dict(RAW, snapshot={})
+        ads = [parse_ad(RAW), parse_ad(dict(RAW, ad_archive_id="124")),
+               parse_ad(dict(blank, ad_archive_id="125")), parse_ad(dict(blank, ad_archive_id="126"))]
+        md = build_brief(ads, "botox")
+        self.assertIn("4 anúncios, 3 criativos distintos", md)
+        self.assertIn("copias_na_amostra 2", md)
+
 
 if __name__ == "__main__":
     unittest.main()

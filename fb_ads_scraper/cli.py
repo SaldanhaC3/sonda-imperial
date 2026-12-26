@@ -36,6 +36,8 @@ def main(argv=None):
     parser.add_argument("--output", default="output", help="Pasta de saída (padrão: output/)")
     parser.add_argument("--report", action="store_true",
                         help="Gera também um relatório HTML da coleta")
+    parser.add_argument("--brief", action="store_true",
+                        help="Gera também um resumo Markdown curto (_resumo.md) para uma IA ler")
     parser.add_argument("--headful", action="store_true",
                         help="Abre o navegador visível (útil para depuração)")
     parser.add_argument("--timeout", type=int, default=600,
@@ -95,6 +97,11 @@ def main(argv=None):
         report_path = paths[0].with_name(paths[0].stem + "_relatorio.html")
         report_path.write_text(build_report(ads, args.keyword or "busca"), encoding="utf-8")
         paths.append(report_path)
+    if args.brief:
+        from .report import build_brief
+        brief_path = paths[0].with_name(paths[0].stem + "_resumo.md")
+        brief_path.write_text(build_brief(ads, args.keyword or "busca"), encoding="utf-8")
+        paths.append(brief_path)
     console.print(f"[green]{len(ads)} anúncios exportados:[/green]")
     for path in paths:
         console.print(f"  {path}")

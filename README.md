@@ -79,6 +79,25 @@ de Anúncios pública do Facebook. Se `playwright install chromium` falhar,
 verifique se há Python 3.9+ instalado e tente novamente.
 ```
 
+## Skill para IAs que usam o MCP de anúncios da Meta
+
+O repositório inteiro é uma skill. O [MCP da Meta](https://mcp.facebook.com/ads) dá à IA os números da sua conta. A Sonda acrescenta o que os concorrentes mantêm no ar. O [`SKILL.md`](SKILL.md) ensina a IA a ler a conta, coletar a concorrência, montar hipóteses de teste e criar tudo pausado, com a sua aprovação antes de gastar.
+
+Para instalar no Claude Code:
+
+```bash
+git clone https://github.com/SaldanhaC3/sonda-imperial.git ~/.claude/skills/sonda-imperial
+cd ~/.claude/skills/sonda-imperial
+pip install -r requirements.txt
+playwright install chromium
+```
+
+Depois peça, por exemplo: "use a sonda-imperial para planejar um teste de anúncios de nanoblading". Em outras IAs com terminal, mande ler o `SKILL.md`.
+
+A opção `--brief` gera um `_resumo.md` para a IA ler no lugar do JSON. Em uma coleta real de 50 anúncios, o resumo ficou com 9 KB e o JSON com 257 KB. Ele traz os 15 criativos mais fortes e junta as cópias do mesmo texto.
+
+A skill não foi testada com uma conta de anúncios real conectada ao MCP. O servidor da Meta está em beta e as ferramentas variam por conta. Achou diferença? Abra uma issue.
+
 ## Aplicação desktop — Sonda Imperial
 
 <p align="center">
