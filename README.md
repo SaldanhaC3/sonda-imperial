@@ -105,9 +105,11 @@ playwright install chromium
 
 Depois peça, por exemplo: "use a sonda-imperial para planejar um teste de anúncios de nanoblading". Em outras IAs com terminal, mande ler o `SKILL.md`.
 
-A opção `--brief` gera um `_resumo.md` para a IA ler no lugar do JSON. Em uma coleta real de 50 anúncios, o resumo ficou com 9 KB e o JSON com 257 KB. Ele traz os 15 criativos mais fortes e junta as cópias do mesmo texto.
+A opção `--brief` gera um `_resumo.md` para a IA ler no lugar do JSON. Em uma coleta real de 50 anúncios, o resumo ficou com 9 KB e o JSON com 257 KB. Ele traz os 15 criativos mais fortes, junta as cópias do mesmo texto e deixa fora da lista os anúncios de catálogo sem texto próprio.
 
-A skill não foi testada com uma conta de anúncios real conectada ao MCP. O servidor da Meta está em beta e as ferramentas variam por conta. Achou diferença? Abra uma issue.
+O `SKILL.md` conecta a IA à Meta pedindo só leitura (`ads_read`). Liberar a criação de anúncios é uma decisão sua, em outro login.
+
+**O que já foi testado.** Em dezembro de 2026, a skill rodou do login ao plano de teste com uma conta de anúncios real, só leitura. A conta não tinha campanhas. Por isso, a análise de resultados com histórico e a criação de campanha ainda não foram testadas na prática. O servidor da Meta está em beta e as ferramentas variam por conta. Achou diferença? Abra uma issue.
 
 ## Aplicação desktop — Sonda Imperial
 

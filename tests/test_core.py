@@ -100,6 +100,19 @@ class ReportTest(unittest.TestCase):
         self.assertIn("4 anúncios, 3 criativos distintos", md)
         self.assertIn("copias_na_amostra 2", md)
 
+    def test_brief_leaves_catalog_templates_out_of_the_list(self):
+        from fb_ads_scraper.report import build_brief
+        ad = parse_ad(RAW)
+        md = build_brief([
+            dict(ad, ad_archive_id="201", ad_title="{{product.name}} - {{product.price}}", ad_body="{{product.brand}}"),
+            dict(ad, ad_archive_id="202", ad_title="{{product.name}}", ad_body="Frete grátis hoje"),
+        ], "botox")
+        self.assertIn("2 anúncios", md)
+        self.assertIn("fora da lista abaixo: 1", md)
+        self.assertNotIn("id 201", md)
+        self.assertIn("Frete grátis hoje", md)
+        self.assertNotIn("{{", md)
+
 
 if __name__ == "__main__":
     unittest.main()

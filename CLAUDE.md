@@ -23,7 +23,7 @@ Quando o usuário pedir análise de concorrência de um nicho/marca (ou invocar 
 
 ## Skill `sonda-imperial` (raiz do repositório)
 
-`SKILL.md` na raiz faz do repositório uma skill instalável por `git clone` em `~/.claude/skills/sonda-imperial`. Orienta IAs que operam o MCP de anúncios da Meta: ler a conta, coletar com `--brief`, montar hipóteses, criar pausado e pedir aprovação antes de gastar. A `concorrencia-meta-ads` continua sendo só a análise de concorrência.
+`SKILL.md` na raiz faz do repositório uma skill instalável por `git clone` em `~/.claude/skills/sonda-imperial`. Orienta IAs que operam o MCP de anúncios da Meta: conectar só com leitura (`ads_read`), ler a conta, coletar com `--brief`, montar hipóteses, criar pausado e pedir aprovação antes de gastar. Testada em dez/2026 com conta real sem histórico, só leitura; leitura de resultados e criação de campanha seguem sem teste real. A `concorrencia-meta-ads` continua sendo só a análise de concorrência.
 
 ## Aplicação desktop (Sonda Imperial)
 
@@ -35,7 +35,7 @@ Interface gráfica do scraper: `SondaImperial.pyw` (launcher pywebview, janela 1
 - `fb_ads_scraper/scraper.py` — Playwright: auto-scroll + interceptação de `/api/graphql/`; anúncios identificados por dicts com `ad_archive_id` + `snapshot` (varredura recursiva, resistente a mudanças de estrutura)
 - `fb_ads_scraper/parser.py` — normalização para schema plano
 - `fb_ads_scraper/scoring.py` — Índice de Força (0-100): 60% tempo no ar (satura 180d) + 25% variações (`collation_count`, satura 10) + 15% plataformas (satura 4); inativos ×0,7. Campos `force_score`/`force_tier`/`days_running` no JSON/CSV. Tiers: lendario ≥70, forte ≥45, regular ≥20, em teste <20. Em análises, priorizar anúncios lendários/fortes como fonte de insights
-- `fb_ads_scraper/report.py` — resumo Markdown para IA (`build_brief`, `--brief`) e relatório HTML para cliente (`build_report`); usado pelo botão Relatório (`/api/report`) e por `--report`. Coleta agendada documentada no README (Register-ScheduledTask)
+- `fb_ads_scraper/report.py` — resumo Markdown para IA (`build_brief`, `--brief`; catálogo só com `{{product.*}}` conta nos totais e fica fora da lista) e relatório HTML para cliente (`build_report`); usado pelo botão Relatório (`/api/report`) e por `--report`. Coleta agendada documentada no README (Register-ScheduledTask)
 - `fb_ads_scraper/exporter.py` — JSON (utf-8) e CSV (utf-8-sig p/ Excel)
 
 ## Testes
