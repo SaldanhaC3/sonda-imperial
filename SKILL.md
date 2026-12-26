@@ -18,15 +18,21 @@ playwright install chromium
 
 Liste as ferramentas do MCP da Meta que você realmente tem. O servidor está em beta e a lista muda por conta. Os nomes citados aqui são de dezembro de 2026: confira o schema antes de chamar. Sem MCP conectado, faça só a pesquisa e entregue o plano em texto.
 
-Para conectar no Claude Code, comece pedindo só leitura. Rode em bash, com o aval do usuário:
+Para conectar no Claude Code, comece pedindo só leitura, com o aval do usuário:
 
 ```bash
-claude mcp add-json meta-ads '{"type":"http","url":"https://mcp.facebook.com/ads","oauth":{"scopes":"ads_read"}}'
+claude mcp add-json --scope user meta-ads '{"type":"http","url":"https://mcp.facebook.com/ads","oauth":{"scopes":"ads_read"}}'
 claude mcp login meta-ads
 ```
 
-- O primeiro comando vale só para a pasta atual. Para todas, acrescente `--scope user`.
-- O segundo abre o navegador, e o usuário entra com a própria conta na tela da Meta. Nunca peça senha, token ou chave no chat.
+No PowerShell 5.1, o padrão do Windows, as aspas do primeiro comando precisam de barra:
+
+```powershell
+claude mcp add-json --scope user meta-ads '{\"type\":\"http\",\"url\":\"https://mcp.facebook.com/ads\",\"oauth\":{\"scopes\":\"ads_read\"}}'
+```
+
+- `--scope user` deixa a conexão disponível em qualquer pasta. Sem isso, ela só vale na pasta em que o comando rodou.
+- `claude mcp login` abre o navegador, e o usuário entra com a própria conta na tela da Meta. Nunca peça senha, token ou chave no chat.
 - Uma conversa que já estava aberta pode não enxergar as ferramentas. Abra outra.
 - As ferramentas que criam, editam e apagam aparecem na lista mesmo com `ads_read`. Não conte com a Meta para barrar um erro: até o passo 6, chame só as de leitura.
 - `client_conversation_id` é pedido em toda chamada. `advertiser_request` manda à Meta o pedido do usuário: escreva um resumo sem dados pessoais.

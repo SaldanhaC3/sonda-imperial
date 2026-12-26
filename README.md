@@ -97,19 +97,19 @@ O repositório inteiro é uma skill. O [MCP da Meta](https://mcp.facebook.com/ad
 Para instalar no Claude Code:
 
 ```bash
-git clone https://github.com/SaldanhaC3/sonda-imperial.git ~/.claude/skills/sonda-imperial
-cd ~/.claude/skills/sonda-imperial
+git clone https://github.com/SaldanhaC3/sonda-imperial.git "$HOME/.claude/skills/sonda-imperial"
+cd "$HOME/.claude/skills/sonda-imperial"
 pip install -r requirements.txt
 playwright install chromium
 ```
 
-Depois peça, por exemplo: "use a sonda-imperial para planejar um teste de anúncios de nanoblading". Em outras IAs com terminal, mande ler o `SKILL.md`.
+Depois peça, por exemplo: "use a sonda-imperial para planejar um teste de anúncios de nanoblading". Em outras IAs com terminal, mande ler o `SKILL.md`. Em chat sem acesso ao seu computador ela não funciona, porque a coleta roda na sua máquina.
 
 A opção `--brief` gera um `_resumo.md` para a IA ler no lugar do JSON. Em uma coleta real de 50 anúncios, o resumo ficou com 9 KB e o JSON com 257 KB. Ele traz os 15 criativos mais fortes, junta as cópias do mesmo texto e deixa fora da lista os anúncios de catálogo sem texto próprio.
 
 O `SKILL.md` conecta a IA à Meta pedindo só leitura (`ads_read`). Liberar a criação de anúncios é uma decisão sua, em outro login.
 
-**O que já foi testado.** Em dezembro de 2026, a skill rodou do login ao plano de teste com uma conta de anúncios real, só leitura. A conta não tinha campanhas. Por isso, a análise de resultados com histórico e a criação de campanha ainda não foram testadas na prática. O servidor da Meta está em beta e as ferramentas variam por conta. Achou diferença? Abra uma issue.
+**O que já foi testado.** Em dezembro de 2026, a skill rodou do login ao plano de teste com uma conta de anúncios real, só leitura. A conta não tinha campanhas. Por isso, a análise de resultados com histórico e a criação de campanha ainda não foram testadas na prática. A coleta de concorrentes, que não usa login, foi testada do zero no Windows. Em macOS e Linux, falta o teste em máquina real. O servidor da Meta está em beta e as ferramentas variam por conta. Achou diferença? Abra uma issue.
 
 ## Aplicação desktop — Sonda Imperial
 
